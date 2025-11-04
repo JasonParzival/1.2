@@ -14,7 +14,8 @@ class CategorySerializer(serializers.ModelSerializer):
 
 # №1
 class ProductSerializer(serializers.ModelSerializer):
-    category = CategorySerializer(read_only=True)
+    #category = CategorySerializer(read_only=True)
+    category = serializers.PrimaryKeyRelatedField(queryset=Category.objects.all())
     
     class Meta:
         model = Product
@@ -28,7 +29,8 @@ class CustomerSerializer(serializers.ModelSerializer):
         
 # №4
 class OrderSerializer(serializers.ModelSerializer):
-    customer = CustomerSerializer(read_only=True)
+    #customer = CustomerSerializer(read_only=True)
+    customer = serializers.PrimaryKeyRelatedField(queryset=Customer.objects.all())
     
     class Meta:
         model = Order
@@ -36,8 +38,10 @@ class OrderSerializer(serializers.ModelSerializer):
 
 # №5     
 class OrderDetailSerializer(serializers.ModelSerializer):
-    order = OrderSerializer(read_only=True)
-    product = ProductSerializer(read_only=True)
+    #order = OrderSerializer(read_only=True)
+    #product = ProductSerializer(read_only=True)
+    order = serializers.PrimaryKeyRelatedField(queryset=Order.objects.all())
+    product = serializers.PrimaryKeyRelatedField(queryset=Product.objects.all())
     
     class Meta:
         model = OrderDetail
